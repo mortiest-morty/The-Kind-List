@@ -2,14 +2,14 @@
 #include "Student.h"
 #include "Game_Exception.h"
 
-// ====================== РЕАЛИЗАЦИЯ КЛАССА STUDENTGAME ======================
+// ====================== Р Р•РђР›РР—РђР¦РРЇ РљР›РђРЎРЎРђ STUDENTGAME ======================
 
-// ================= КОНСТРУКТОРЫ И ДЕСТРУКТОР =================
+// ================= РљРћРќРЎРўР РЈРљРўРћР Р« Р Р”Р•РЎРўР РЈРљРўРћР  =================
 
-// конструктор по умолчанию
+// РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ
 StudentGame::StudentGame() : head(nullptr), current(nullptr), count(0), totalRounds(0) {}
 
-// конструктор копирования 
+// РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ РєРѕРїРёСЂРѕРІР°РЅРёСЏ 
 StudentGame::StudentGame(const StudentGame& other) : head(nullptr), current(nullptr), count(0), totalRounds(other.totalRounds) {
     if (!other.isEmpty()) {
         StudentNode* otherCurrentNode = other.head;
@@ -42,7 +42,7 @@ StudentGame::StudentGame(const StudentGame& other) : head(nullptr), current(null
     }
 }
 
-// оператор присваивания
+// РѕРїРµСЂР°С‚РѕСЂ РїСЂРёСЃРІР°РёРІР°РЅРёСЏ
 StudentGame& StudentGame::operator=(const StudentGame& other) {
     if (this == &other) return *this;
     clear();
@@ -79,14 +79,14 @@ StudentGame& StudentGame::operator=(const StudentGame& other) {
     return *this;
 }
 
-// деструктор (освобождает память)
+// РґРµСЃС‚СЂСѓРєС‚РѕСЂ (РѕСЃРІРѕР±РѕР¶РґР°РµС‚ РїР°РјСЏС‚СЊ)
 StudentGame::~StudentGame() {
     clear();
 }
 
-// ================= УПРАВЛЕНИЕ СПИСКОМ =================
+// ================= РЈРџР РђР’Р›Р•РќРР• РЎРџРРЎРљРћРњ =================
 
-// очистить список (удалить всех учеников)
+// РѕС‡РёСЃС‚РёС‚СЊ СЃРїРёСЃРѕРє (СѓРґР°Р»РёС‚СЊ РІСЃРµС… СѓС‡РµРЅРёРєРѕРІ)
 void StudentGame::clear() {
     if (isEmpty()) return;
 
@@ -106,14 +106,14 @@ void StudentGame::clear() {
     totalRounds = 0;
 }
 
-// загрузить учеников из файла
+// Р·Р°РіСЂСѓР·РёС‚СЊ СѓС‡РµРЅРёРєРѕРІ РёР· С„Р°Р№Р»Р°
 bool StudentGame::loadStudentsFromFile(const std::string& filename) {
     using namespace std;
 
     ifstream file(filename);
     if (!file.is_open()) {
         setColor(COLOR_ERROR);
-        cout << "Ошибка: не удалось открыть файл " << filename << endl;
+        cout << "РћС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ РѕС‚РєСЂС‹С‚СЊ С„Р°Р№Р» " << filename << endl;
         setColor(COLOR_DEFAULT);
         return false;
     }
@@ -129,7 +129,7 @@ bool StudentGame::loadStudentsFromFile(const std::string& filename) {
         if (!line.empty()) {
             if (!isValidName(line)) {
                 setColor(COLOR_ERROR);
-                cout << "Ошибка в файле: имя \"" << line << "\" содержит недопустимые символы." << endl;
+                cout << "РћС€РёР±РєР° РІ С„Р°Р№Р»Рµ: РёРјСЏ \"" << line << "\" СЃРѕРґРµСЂР¶РёС‚ РЅРµРґРѕРїСѓСЃС‚РёРјС‹Рµ СЃРёРјРІРѕР»С‹." << endl;
                 setColor(COLOR_DEFAULT);
                 file.close();
                 return false;
@@ -143,7 +143,7 @@ bool StudentGame::loadStudentsFromFile(const std::string& filename) {
 
     if (!hasAnyStudent) {
         setColor(COLOR_ERROR);
-        cout << "Ошибка: файл пуст или не содержит имён учеников." << endl;
+        cout << "РћС€РёР±РєР°: С„Р°Р№Р» РїСѓСЃС‚ РёР»Рё РЅРµ СЃРѕРґРµСЂР¶РёС‚ РёРјС‘РЅ СѓС‡РµРЅРёРєРѕРІ." << endl;
         setColor(COLOR_DEFAULT);
         return false;
     }
@@ -151,26 +151,26 @@ bool StudentGame::loadStudentsFromFile(const std::string& filename) {
     return true;
 }
 
-// сгенерировать случайных учеников
+// СЃРіРµРЅРµСЂРёСЂРѕРІР°С‚СЊ СЃР»СѓС‡Р°Р№РЅС‹С… СѓС‡РµРЅРёРєРѕРІ
 void StudentGame::generateRandomStudents(int numStudents) {
     using namespace std;
 
     clear();
 
     const char* randomNames[] = {
-        "Ваня", "Евлампий", "Юлик", "Ярик", "Миша", "Добрыня", "Даня", "Петя",
-        "Владик", "Макар", "Андрей", "Антон", "Алек", "Игорь", "Алмаз",
-        "Иннокентий", "Веник", "Артурик", "Вася", "Боря", "Яков", "Никита",
-        "Виталик", "Лёва", "Игнат", "Маша", "Аглая", "Алиса", "Лиза", "Даша",
-        "Марфа", "Кира", "Арина", "Карина", "Лия", "Люба", "Галя", "Надя",
-        "Аня", "Света", "Олеся", "Вера", "Лариса", "Ася", "Злата", "Альбина",
-        "Нина", "Анжела", "Катя", "Рая", "Рома", "Коля", "Саша", "Женя", "Лена",
-        "Оля", "Таня", "Ира","Наташа", "Кристина", "Виктор", "Сергей", "Дмитрий",
-        "Алексей", "Максим", "Артём", "Илья", "Кирилл", "Тимофей", "Егор", "Матвей",
-        "Семён", "Глеб","Богдан", "Руслан", "Олег", "Вадим", "Данил", "Захар", "Платон",
-        "Степан", "Фёдор", "Юрий", "Стас", "Эдуард", "Родион", "Тарас", "Филипп",
-        "Ярослав", "Арина", "Вероника", "Диана", "Ева", "Жанна", "Зоя", "Камилла",
-        "Лада", "Милана", "Полина", "Рита"
+        "Р’Р°РЅСЏ", "Р•РІР»Р°РјРїРёР№", "Р®Р»РёРє", "РЇСЂРёРє", "РњРёС€Р°", "Р”РѕР±СЂС‹РЅСЏ", "Р”Р°РЅСЏ", "РџРµС‚СЏ",
+        "Р’Р»Р°РґРёРє", "РњР°РєР°СЂ", "РђРЅРґСЂРµР№", "РђРЅС‚РѕРЅ", "РђР»РµРє", "РРіРѕСЂСЊ", "РђР»РјР°Р·",
+        "РРЅРЅРѕРєРµРЅС‚РёР№", "Р’РµРЅРёРє", "РђСЂС‚СѓСЂРёРє", "Р’Р°СЃСЏ", "Р‘РѕСЂСЏ", "РЇРєРѕРІ", "РќРёРєРёС‚Р°",
+        "Р’РёС‚Р°Р»РёРє", "Р›С‘РІР°", "РРіРЅР°С‚", "РњР°С€Р°", "РђРіР»Р°СЏ", "РђР»РёСЃР°", "Р›РёР·Р°", "Р”Р°С€Р°",
+        "РњР°СЂС„Р°", "РљРёСЂР°", "РђСЂРёРЅР°", "РљР°СЂРёРЅР°", "Р›РёСЏ", "Р›СЋР±Р°", "Р“Р°Р»СЏ", "РќР°РґСЏ",
+        "РђРЅСЏ", "РЎРІРµС‚Р°", "РћР»РµСЃСЏ", "Р’РµСЂР°", "Р›Р°СЂРёСЃР°", "РђСЃСЏ", "Р—Р»Р°С‚Р°", "РђР»СЊР±РёРЅР°",
+        "РќРёРЅР°", "РђРЅР¶РµР»Р°", "РљР°С‚СЏ", "Р Р°СЏ", "Р РѕРјР°", "РљРѕР»СЏ", "РЎР°С€Р°", "Р–РµРЅСЏ", "Р›РµРЅР°",
+        "РћР»СЏ", "РўР°РЅСЏ", "РСЂР°","РќР°С‚Р°С€Р°", "РљСЂРёСЃС‚РёРЅР°", "Р’РёРєС‚РѕСЂ", "РЎРµСЂРіРµР№", "Р”РјРёС‚СЂРёР№",
+        "РђР»РµРєСЃРµР№", "РњР°РєСЃРёРј", "РђСЂС‚С‘Рј", "РР»СЊСЏ", "РљРёСЂРёР»Р»", "РўРёРјРѕС„РµР№", "Р•РіРѕСЂ", "РњР°С‚РІРµР№",
+        "РЎРµРјС‘РЅ", "Р“Р»РµР±","Р‘РѕРіРґР°РЅ", "Р СѓСЃР»Р°РЅ", "РћР»РµРі", "Р’Р°РґРёРј", "Р”Р°РЅРёР»", "Р—Р°С…Р°СЂ", "РџР»Р°С‚РѕРЅ",
+        "РЎС‚РµРїР°РЅ", "Р¤С‘РґРѕСЂ", "Р®СЂРёР№", "РЎС‚Р°СЃ", "Р­РґСѓР°СЂРґ", "Р РѕРґРёРѕРЅ", "РўР°СЂР°СЃ", "Р¤РёР»РёРїРї",
+        "РЇСЂРѕСЃР»Р°РІ", "РђСЂРёРЅР°", "Р’РµСЂРѕРЅРёРєР°", "Р”РёР°РЅР°", "Р•РІР°", "Р–Р°РЅРЅР°", "Р—РѕСЏ", "РљР°РјРёР»Р»Р°",
+        "Р›Р°РґР°", "РњРёР»Р°РЅР°", "РџРѕР»РёРЅР°", "Р РёС‚Р°"
     };
 
     int namesCount = sizeof(randomNames) / sizeof(randomNames[0]);
@@ -191,11 +191,11 @@ void StudentGame::generateRandomStudents(int numStudents) {
     }
 
     setColor(COLOR_TITLE);
-    cout << "\nСгенерировано " << count << " учеников случайным образом" << endl;
+    cout << "\nРЎРіРµРЅРµСЂРёСЂРѕРІР°РЅРѕ " << count << " СѓС‡РµРЅРёРєРѕРІ СЃР»СѓС‡Р°Р№РЅС‹Рј РѕР±СЂР°Р·РѕРј" << endl;
     setColor(COLOR_DEFAULT);
 }
 
-// добавить ученика в конец списка
+// РґРѕР±Р°РІРёС‚СЊ СѓС‡РµРЅРёРєР° РІ РєРѕРЅРµС† СЃРїРёСЃРєР°
 void StudentGame::addStudent(const std::string& name) {
     using namespace std;
 
@@ -206,12 +206,13 @@ void StudentGame::addStudent(const std::string& name) {
     }
     catch (std::bad_alloc& e) {
         setColor(COLOR_ERROR);
-        cout << "Ошибка: недостаточно памяти для добавления ученика" << endl;
+        cout << "РћС€РёР±РєР°: РЅРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ РїР°РјСЏС‚Рё РґР»СЏ РґРѕР±Р°РІР»РµРЅРёСЏ СѓС‡РµРЅРёРєР°" << endl;
         setColor(COLOR_DEFAULT);
         wait(3000);
-        throw GameException("Ошибка выделения памяти");
+        throw GameException("РћС€РёР±РєР° РІС‹РґРµР»РµРЅРёСЏ РїР°РјСЏС‚Рё");
     }
 
+    // Р•СЃР»Рё СЃРїРёСЃРѕРє РїСѓСЃС‚ вЂ” СЃРѕР·РґР°С‘Рј РїРµСЂРІС‹Р№ СѓР·РµР», Р·Р°РјС‹РєР°РµРј РЅР° СЃРµР±СЏ
     if (isEmpty()) {
         newNode->setNext(newNode);
         newNode->setPrev(newNode);
@@ -221,7 +222,8 @@ void StudentGame::addStudent(const std::string& name) {
         return;
     }
 
-    StudentNode* last = head->getPrev();
+    // РРЅР°С‡Рµ РІСЃС‚Р°РІР»СЏРµРј РІ РєРѕРЅРµС†, СЃРѕС…СЂР°РЅСЏСЏ С†РёРєР»РёС‡РЅРѕСЃС‚СЊ
+    StudentNode* last = head->getPrev();  // РїРѕСЃР»РµРґРЅРёР№ СЌР»РµРјРµРЅС‚ РїРµСЂРµРґ head
 
     newNode->setNext(head);
     newNode->setPrev(last);
@@ -232,14 +234,14 @@ void StudentGame::addStudent(const std::string& name) {
     count++;
 }
 
-// ================= ВЫВОД ИНФОРМАЦИИ =================
+// ================= Р’Р«Р’РћР” РРќР¤РћР РњРђР¦РР =================
 
-// вывести список в строку
+// РІС‹РІРµСЃС‚Рё СЃРїРёСЃРѕРє РІ СЃС‚СЂРѕРєСѓ
 void StudentGame::printStudentsInline(std::ostream& out) const {
     using namespace std;
 
     if (isEmpty()) {
-        out << "Список учеников пуст";
+        out << "РЎРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІ РїСѓСЃС‚";
         return;
     }
 
@@ -260,18 +262,18 @@ void StudentGame::printStudentsInline(std::ostream& out) const {
     } while (currentPtr != head);
 }
 
-// вывести список таблицей
+// РІС‹РІРµСЃС‚Рё СЃРїРёСЃРѕРє С‚Р°Р±Р»РёС†РµР№
 void StudentGame::printResultsColumn(std::ostream& out) const {
     using namespace std;
 
     if (isEmpty()) {
-        out << "Нет учеников" << endl;
+        out << "РќРµС‚ СѓС‡РµРЅРёРєРѕРІ" << endl;
         return;
     }
 
     setColor(COLOR_TITLE);
     out << "\n+----------------------+----------+\n";
-    out << "|        Имя           | Рейтинг  |\n";
+    out << "|        РРјСЏ           | Р РµР№С‚РёРЅРі  |\n";
     out << "+----------------------+----------+\n";
     setColor(COLOR_DEFAULT);
 
@@ -292,7 +294,7 @@ void StudentGame::printResultsColumn(std::ostream& out) const {
     setColor(COLOR_DEFAULT);
 }
 
-// Вспомогательная функция для получения отсортированных данных (устраняет дублирование кода)
+// Р’СЃРїРѕРјРѕРіР°С‚РµР»СЊРЅР°СЏ С„СѓРЅРєС†РёСЏ: Р·Р°РїРѕР»РЅСЏРµС‚ РјР°СЃСЃРёРІС‹ names Рё ratings РѕС‚СЃРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹РјРё РїРѕ СѓР±С‹РІР°РЅРёСЋ СЂРµР№С‚РёРЅРіР° РґР°РЅРЅС‹РјРё (СЃРѕСЂС‚РёСЂРѕРІРєР° РїСѓР·С‹СЂСЊРєРѕРј)
 void StudentGame::getSortedData(std::string*& names, int*& ratings) const {
     if (isEmpty()) return;
 
@@ -306,7 +308,7 @@ void StudentGame::getSortedData(std::string*& names, int*& ratings) const {
         currentPtr = currentPtr->getNext();
     }
 
-    // Сортировка пузырьком по убыванию рейтинга (устойчивая)
+    // РЎРѕСЂС‚РёСЂРѕРІРєР° РїСѓР·С‹СЂСЊРєРѕРј РїРѕ СѓР±С‹РІР°РЅРёСЋ СЂРµР№С‚РёРЅРіР° 
     for (int i = 0; i < count - 1; i++) {
         for (int j = 0; j < count - i - 1; j++) {
             if (ratings[j] < ratings[j + 1]) {
@@ -317,12 +319,12 @@ void StudentGame::getSortedData(std::string*& names, int*& ratings) const {
     }
 }
 
-// вывести учеников по убыванию рейтинга
+// РІС‹РІРµСЃС‚Рё СѓС‡РµРЅРёРєРѕРІ РїРѕ СѓР±С‹РІР°РЅРёСЋ СЂРµР№С‚РёРЅРіР°
 void StudentGame::printSortedByRating(std::ostream& out) const {
     using namespace std;
 
     if (isEmpty()) {
-        out << "Нет учеников" << endl;
+        out << "РќРµС‚ СѓС‡РµРЅРёРєРѕРІ" << endl;
         return;
     }
 
@@ -332,7 +334,7 @@ void StudentGame::printSortedByRating(std::ostream& out) const {
 
     setColor(COLOR_TITLE);
     out << "\n+----------------------+----------+\n";
-    out << "|        Имя           | Рейтинг  |\n";
+    out << "|        РРјСЏ           | Р РµР№С‚РёРЅРі  |\n";
     out << "+----------------------+----------+\n";
     setColor(COLOR_DEFAULT);
 
@@ -354,23 +356,23 @@ void StudentGame::printSortedByRating(std::ostream& out) const {
     delete[] ratings;
 }
 
-// сохранить результаты в файл
+// СЃРѕС…СЂР°РЅРёС‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚С‹ РІ С„Р°Р№Р»
 void StudentGame::saveResultsToFile(const std::string& filename) const {
     using namespace std;
 
     ofstream file(filename);
     if (!file.is_open()) {
         setColor(COLOR_ERROR);
-        cout << "Ошибка: не удалось создать файл " << filename << endl;
+        cout << "РћС€РёР±РєР°: РЅРµ СѓРґР°Р»РѕСЃСЊ СЃРѕР·РґР°С‚СЊ С„Р°Р№Р» " << filename << endl;
         setColor(COLOR_DEFAULT);
         return;
     }
 
-    file << "========== Итоговые результаты ==========" << endl;
-    file << "\nФинальный список учеников:" << endl;
+    file << "========== РС‚РѕРіРѕРІС‹Рµ СЂРµР·СѓР»СЊС‚Р°С‚С‹ ==========" << endl;
+    file << "\nР¤РёРЅР°Р»СЊРЅС‹Р№ СЃРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІ:" << endl;
 
     file << "+----------------------+----------+\n";
-    file << "|        Имя           | Рейтинг  |\n";
+    file << "|        РРјСЏ           | Р РµР№С‚РёРЅРі  |\n";
     file << "+----------------------+----------+\n";
 
     StudentNode* currentPtr = head;
@@ -386,14 +388,14 @@ void StudentGame::saveResultsToFile(const std::string& filename) const {
     } while (currentPtr != head);
 
     file << "+----------------------+----------+\n";
-    file << "\nУченики в порядке невозрастания рейтинга:" << endl;
+    file << "\nРЈС‡РµРЅРёРєРё РІ РїРѕСЂСЏРґРєРµ РЅРµРІРѕР·СЂР°СЃС‚Р°РЅРёСЏ СЂРµР№С‚РёРЅРіР°:" << endl;
 
     string* names = nullptr;
     int* ratings = nullptr;
     getSortedData(names, ratings);
 
     file << "+----------------------+----------+\n";
-    file << "|        Имя           | Рейтинг  |\n";
+    file << "|        РРјСЏ           | Р РµР№С‚РёРЅРі  |\n";
     file << "+----------------------+----------+\n";
     for (int i = 0; i < count; i++) {
         file << "| " << names[i];
@@ -411,14 +413,14 @@ void StudentGame::saveResultsToFile(const std::string& filename) const {
     file.close();
 
     setColor(COLOR_TITLE);
-    cout << "Итоговые результаты сохранены в " << filename << endl;
+    cout << "РС‚РѕРіРѕРІС‹Рµ СЂРµР·СѓР»СЊС‚Р°С‚С‹ СЃРѕС…СЂР°РЅРµРЅС‹ РІ " << filename << endl;
     setColor(COLOR_DEFAULT);
 }
 
 
-// ================= ИГРОВАЯ ЛОГИКА =================
+// ================= РР“Р РћР’РђРЇ Р›РћР“РРљРђ =================
 
-// движение по часовой стрелке
+// РґРІРёР¶РµРЅРёРµ РїРѕ С‡Р°СЃРѕРІРѕР№ СЃС‚СЂРµР»РєРµ
 void StudentGame::moveClockwise(int steps) {
     if (isEmpty() || steps == 0) return;
 
@@ -427,7 +429,7 @@ void StudentGame::moveClockwise(int steps) {
     }
 }
 
-// движение против часовой стрелки
+// РґРІРёР¶РµРЅРёРµ РїСЂРѕС‚РёРІ С‡Р°СЃРѕРІРѕР№ СЃС‚СЂРµР»РєРё
 void StudentGame::moveCounterClockwise(int steps) {
     if (isEmpty() || steps == 0) return;
 
@@ -436,12 +438,12 @@ void StudentGame::moveCounterClockwise(int steps) {
     }
 }
 
-// получить случайное число от -10 до 10
+// РїРѕР»СѓС‡РёС‚СЊ СЃР»СѓС‡Р°Р№РЅРѕРµ С‡РёСЃР»Рѕ РѕС‚ -10 РґРѕ 10
 int StudentGame::getRandomNumber() const {
     return rand() % 21 - 10;
 }
 
-// провести раунды игры
+// РїСЂРѕРІРµСЃС‚Рё СЂР°СѓРЅРґС‹ РёРіСЂС‹
 void StudentGame::playGame(int rounds, int startRound, bool& exitToMenu, const std::string& saveFile) {
     using namespace std;
 
@@ -449,13 +451,14 @@ void StudentGame::playGame(int rounds, int startRound, bool& exitToMenu, const s
 
     if (isEmpty()) {
         setColor(COLOR_ERROR);
-        cout << "Нет учеников для игры!" << endl;
+        cout << "РќРµС‚ СѓС‡РµРЅРёРєРѕРІ РґР»СЏ РёРіСЂС‹!" << endl;
         setColor(COLOR_DEFAULT);
         return;
     }
 
     srand((unsigned int)time(nullptr));
 
+    // РћСЃРЅРѕРІРЅРѕР№ РёРіСЂРѕРІРѕР№ С†РёРєР»: РїСЂРѕС…РѕРґРёРј РїРѕ РІСЃРµРј Р·Р°РїСЂРѕС€РµРЅРЅС‹Рј СЂР°СѓРЅРґР°Рј
     for (int i = 0; i < rounds; i++) {
         int round = startRound + i;
 
@@ -465,9 +468,9 @@ void StudentGame::playGame(int rounds, int startRound, bool& exitToMenu, const s
         clearScreen();
 
         setColor(COLOR_TITLE);
-        cout << "\n========== Протокол игры ==========" << endl;
+        cout << "\n========== РџСЂРѕС‚РѕРєРѕР» РёРіСЂС‹ ==========" << endl;
         setColor(COLOR_DEFAULT);
-        cout << "Список учеников: ";
+        cout << "РЎРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІ: ";
         printStudentsInline(cout);
         cout << endl;
 
@@ -475,53 +478,55 @@ void StudentGame::playGame(int rounds, int startRound, bool& exitToMenu, const s
 
         setColor(COLOR_TITLE);
         cout << "\n-------------------------------------\n";
-        cout << "~(^_^)~ " << " Раунд " << round << "  ~(^_^)~\n";
+        cout << "~(^_^)~ " << " Р Р°СѓРЅРґ " << round << "  ~(^_^)~\n";
         cout << "-------------------------------------\n" << endl;
         setColor(COLOR_DEFAULT);
-        cout << "  Выпавшее число: " << randomNum << endl;
+        cout << "  Р’С‹РїР°РІС€РµРµ С‡РёСЃР»Рѕ: " << randomNum << endl;
 
         int steps = abs(randomNum);
 
         if (randomNum > 0) {
-            cout << "  Направление: по часовой стрелке (+" << steps << " шагов)" << endl;
+            cout << "  РќР°РїСЂР°РІР»РµРЅРёРµ: РїРѕ С‡Р°СЃРѕРІРѕР№ СЃС‚СЂРµР»РєРµ (+" << steps << " С€Р°РіРѕРІ)" << endl;
             moveClockwise(steps);
         }
         else if (randomNum < 0) {
-            cout << "  Направление: против часовой стрелки (" << steps << " шагов)" << endl;
+            cout << "  РќР°РїСЂР°РІР»РµРЅРёРµ: РїСЂРѕС‚РёРІ С‡Р°СЃРѕРІРѕР№ СЃС‚СЂРµР»РєРё (" << steps << " С€Р°РіРѕРІ)" << endl;
             moveCounterClockwise(steps);
         }
         else {
-            cout << "  Направление: остаёмся на месте" << endl;
+            cout << "  РќР°РїСЂР°РІР»РµРЅРёРµ: РѕСЃС‚Р°С‘РјСЃСЏ РЅР° РјРµСЃС‚Рµ" << endl;
         }
 
-        cout << "  Текущий ученик (на котором остановился счёт): ";
+        cout << "  РўРµРєСѓС‰РёР№ СѓС‡РµРЅРёРє (РЅР° РєРѕС‚РѕСЂРѕРј РѕСЃС‚Р°РЅРѕРІРёР»СЃСЏ СЃС‡С‘С‚): ";
         setColor(COLOR_ARROW);
         cout << current->getName() << endl;
         setColor(COLOR_DEFAULT);
 
         current->incrementRating();
 
-        cout << "  ^-^ Доброе дело сделал: " << current->getName() << endl;
-        cout << "  Рейтинг после доброго дела: " << current->getRating() << endl;
+        cout << "  ^-^ Р”РѕР±СЂРѕРµ РґРµР»Рѕ СЃРґРµР»Р°Р»: " << current->getName() << endl;
+        cout << "  Р РµР№С‚РёРЅРі РїРѕСЃР»Рµ РґРѕР±СЂРѕРіРѕ РґРµР»Р°: " << current->getRating() << endl;
 
         totalRounds++;
 
-        // автосохранение
+        // Р°РІС‚РѕСЃРѕС…СЂР°РЅРµРЅРёРµ
         if (!saveFile.empty()) {
             saveGame(saveFile);
         }
 
+        // Р•СЃР»Рё СЌС‚Рѕ РЅРµ РїРѕСЃР»РµРґРЅРёР№ СЂР°СѓРЅРґ вЂ” РїРѕРєР°Р·С‹РІР°РµРј РјРµРЅСЋ РјРµР¶РґСѓ СЂР°СѓРЅРґР°РјРё
         if (i < rounds - 1) {
             int menuChoice = 2;
             while (menuChoice == 2) {
+                // Р¦РёРєР» РІС‹Р±РѕСЂР° РґРµР№СЃС‚РІРёСЏ: СЃР»РµРґСѓСЋС‰РёР№ СЂР°СѓРЅРґ, СЃС‚Р°С‚РёСЃС‚РёРєР° РёР»Рё РІС‹С…РѕРґ РІ РіР»Р°РІРЅРѕРµ РјРµРЅСЋ
                 while (true) {
                     setColor(COLOR_TITLE);
-                    cout << "\n====== *-* Меню *-* ======" << endl;
+                    cout << "\n====== *-* РњРµРЅСЋ *-* ======" << endl;
                     setColor(COLOR_DEFAULT);
-                    cout << "1 - Следующий раунд" << endl;
-                    cout << "2 - Показать статистику" << endl;
-                    cout << "0 - Выход в главное меню" << endl;
-                    cout << "\nВведите цифру: ";
+                    cout << "1 - РЎР»РµРґСѓСЋС‰РёР№ СЂР°СѓРЅРґ" << endl;
+                    cout << "2 - РџРѕРєР°Р·Р°С‚СЊ СЃС‚Р°С‚РёСЃС‚РёРєСѓ" << endl;
+                    cout << "0 - Р’С‹С…РѕРґ РІ РіР»Р°РІРЅРѕРµ РјРµРЅСЋ" << endl;
+                    cout << "\nР’РІРµРґРёС‚Рµ С†РёС„СЂСѓ: ";
 
                     string inputStr;
                     getline(cin, inputStr);
@@ -533,28 +538,30 @@ void StudentGame::playGame(int rounds, int startRound, bool& exitToMenu, const s
                         }
                     }
                     setColor(COLOR_ERROR);
-                    cout << "Ошибка! Введите 0, 1 или 2.\n";
+                    cout << "РћС€РёР±РєР°! Р’РІРµРґРёС‚Рµ 0, 1 РёР»Рё 2.\n";
                     setColor(COLOR_DEFAULT);
                 }
 
+                // РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ РІС‹Р±СЂР°Р» РїСЂРѕСЃРјРѕС‚СЂ СЃС‚Р°С‚РёСЃС‚РёРєРё вЂ” РІС‹РІРѕРґРёРј РѕС‚СЃРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹Р№ СЃРїРёСЃРѕРє
                 if (menuChoice == 2) {
                     setColor(COLOR_TITLE);
-                    cout << "\n========== Текущая статистика ==========\n" << endl;
+                    cout << "\n========== РўРµРєСѓС‰Р°СЏ СЃС‚Р°С‚РёСЃС‚РёРєР° ==========\n" << endl;
                     setColor(COLOR_DEFAULT);
 
-                    cout << "Текущий список учеников: ";
+                    cout << "РўРµРєСѓС‰РёР№ СЃРїРёСЃРѕРє СѓС‡РµРЅРёРєРѕРІ: ";
                     printStudentsInline(cout);
                     cout << endl << endl;
 
                     printSortedByRating(cout);
 
                     setColor(COLOR_ARROW);
-                    cout << "\nСыграно раундов: " << totalRounds << endl;
+                    cout << "\nРЎС‹РіСЂР°РЅРѕ СЂР°СѓРЅРґРѕРІ: " << totalRounds << endl;
                     setColor(COLOR_DEFAULT);
                     cout << "\n";
-                    continue;
+                    continue;  // РІРѕР·РІСЂР°С‰Р°РµРјСЃСЏ Рє РјРµРЅСЋ РїРѕСЃР»Рµ РїРѕРєР°Р·Р° СЃС‚Р°С‚РёСЃС‚РёРєРё
                 }
 
+                // Р’С‹С…РѕРґ РІ РіР»Р°РІРЅРѕРµ РјРµРЅСЋ вЂ” СЃРЅР°С‡Р°Р»Р° СЃРѕС…СЂР°РЅСЏРµРј РёРіСЂСѓ (РµСЃР»Рё СѓРєР°Р·Р°РЅ С„Р°Р№Р»)
                 if (menuChoice == 0) {
                     if (!saveFile.empty()) {
                         saveGame(saveFile);
@@ -562,16 +569,16 @@ void StudentGame::playGame(int rounds, int startRound, bool& exitToMenu, const s
                     exitToMenu = true;
                     return;
                 }
+                break;  // menuChoice == 1 в†’ СЃР»РµРґСѓСЋС‰РёР№ СЂР°СѓРЅРґ
             }
         }
     }
 }
 
 
+// ==================== РЎРћРҐР РђРќР•РќРР• Р Р—РђР“Р РЈР—РљРђ ====================
 
-// ==================== СОХРАНЕНИЕ И ЗАГРУЗКА ====================
-
-// сохранить игру в файл (используется для автосохранения)
+// СЃРѕС…СЂР°РЅРёС‚СЊ РёРіСЂСѓ РІ С„Р°Р№Р» (РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ Р°РІС‚РѕСЃРѕС…СЂР°РЅРµРЅРёСЏ)
 bool StudentGame::saveGame(const std::string& filename) const {
     using namespace std;
 
@@ -604,7 +611,7 @@ bool StudentGame::saveGame(const std::string& filename) const {
     return true;
 }
 
-// загрузить игру из файла (используется для возможности продолжения игры)
+// Р·Р°РіСЂСѓР·РёС‚СЊ РёРіСЂСѓ РёР· С„Р°Р№Р»Р° (РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ РґР»СЏ РІРѕР·РјРѕР¶РЅРѕСЃС‚Рё РїСЂРѕРґРѕР»Р¶РµРЅРёСЏ РёРіСЂС‹)
 bool StudentGame::loadGame(const std::string& filename) {
     using namespace std;
 
@@ -650,14 +657,14 @@ bool StudentGame::loadGame(const std::string& filename) {
     return true;
 }
 
-// проверить наличие сохранения
+// РїСЂРѕРІРµСЂРёС‚СЊ РЅР°Р»РёС‡РёРµ СЃРѕС…СЂР°РЅРµРЅРёСЏ
 bool StudentGame::hasSavedGame(const std::string& filename) {
     if (filename.empty()) return false;
     std::ifstream file(filename);
     return file.good();
 }
 
-// удалить файл сохранения
+// СѓРґР°Р»РёС‚СЊ С„Р°Р№Р» СЃРѕС…СЂР°РЅРµРЅРёСЏ
 void StudentGame::deleteSavedGame(const std::string& filename) {
     if (!filename.empty()) {
         std::remove(filename.c_str());
